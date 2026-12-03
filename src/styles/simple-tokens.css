@@ -1,0 +1,201 @@
+/* Simple Mode Design Tokens — scoped strictly under .dh-simple */
+.dh-simple {
+  --dh-bg: #0f0d0e;
+  --dh-card: #1b1819;
+  --dh-elevated: #231f21;
+  --dh-border: #2b2728;
+  --dh-text: #f4f1f0;
+  --dh-secondary: #a8a2a3;
+  --dh-muted: #5d5658;
+  --dh-green: #2fd37a;
+  --dh-green-soft: rgba(47, 211, 122, 0.14);
+  --dh-green-ink: #072213;
+  --dh-error: #ff5d5d;
+  --dh-error-soft: rgba(255, 93, 93, 0.14);
+  --dh-warm: #ffb454;
+  --dh-warm-soft: rgba(255, 180, 84, 0.14);
+
+  --dh-font-sans: "Inter", ui-sans-serif, system-ui, -apple-system, sans-serif;
+  --dh-font-ar: "Tajawal", ui-sans-serif, system-ui, sans-serif;
+
+  --dh-radius-btn: 14px;
+  --dh-radius-btn-sm: 12px;
+  --dh-radius-card: 18px;
+  --dh-radius-card-lg: 20px;
+  --dh-radius-cover: 28px;
+  --dh-radius-pill: 999px;
+
+  background-color: var(--dh-bg);
+  color: var(--dh-text);
+  font-family: var(--dh-font-sans);
+  min-height: 100dvh;
+  -webkit-font-smoothing: antialiased;
+}
+
+.dh-simple [dir="rtl"],
+.dh-simple .dh-ar {
+  font-family: var(--dh-font-ar);
+}
+
+.dh-simple :is(button, a, input, textarea, select, [tabindex]):focus-visible {
+  outline: 2px solid var(--dh-green);
+  outline-offset: 2px;
+}
+
+.dh-simple-card {
+  background-color: var(--dh-card);
+  border: 1px solid var(--dh-border);
+  border-radius: var(--dh-radius-card);
+}
+
+.dh-simple-btn {
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  gap: 0.5rem;
+  min-height: 44px;
+  min-width: 44px;
+  padding: 0 1.25rem;
+  border-radius: var(--dh-radius-btn);
+  font-weight: 600;
+  font-size: 0.9375rem;
+  line-height: 1.2;
+  white-space: nowrap;
+  cursor: pointer;
+  user-select: none;
+  border: 1px solid transparent;
+}
+
+.dh-simple-btn:disabled {
+  opacity: 0.45;
+  cursor: not-allowed;
+}
+
+.dh-simple-btn-primary {
+  background-color: var(--dh-green);
+  color: var(--dh-green-ink);
+}
+
+.dh-simple-btn-primary:hover:not(:disabled) {
+  filter: brightness(1.06);
+}
+
+.dh-simple-btn-surface {
+  background-color: var(--dh-card);
+  border-color: var(--dh-border);
+  color: var(--dh-text);
+}
+
+.dh-simple-btn-surface:hover:not(:disabled) {
+  background-color: var(--dh-elevated);
+}
+
+.dh-simple-pill {
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  gap: 0.5rem;
+  min-height: 44px;
+  padding: 0 1.125rem;
+  border-radius: var(--dh-radius-pill);
+  font-weight: 600;
+  font-size: 0.9375rem;
+  border: 1px solid var(--dh-border);
+  background-color: var(--dh-card);
+  color: var(--dh-text);
+  cursor: pointer;
+}
+
+.dh-simple-pill[data-active="true"] {
+  background-color: var(--dh-green);
+  border-color: var(--dh-green);
+  color: var(--dh-green-ink);
+}
+
+.dh-simple-sentence {
+  font-weight: 800;
+  line-height: 1.2;
+  letter-spacing: -0.02em;
+  font-size: clamp(30px, 3.2vw + 8px, 62px);
+  overflow-wrap: anywhere;
+}
+
+.dh-simple-reading {
+  font-size: clamp(20px, 1.5vw + 12px, 36px);
+  line-height: 1.5;
+  max-width: 75ch;
+  overflow-wrap: anywhere;
+}
+
+.dh-session-shell {
+  height: 100dvh;
+  display: grid;
+  grid-template-rows: auto minmax(0, 1fr) auto;
+  overflow: hidden;
+  background-color: var(--dh-bg);
+  color: var(--dh-text);
+}
+
+.dh-session-main {
+  min-height: 0;
+  overflow-y: auto;
+  overflow-x: hidden;
+  padding-top: clamp(12px, 3vh, 40px);
+  padding-bottom: 24px;
+  padding-inline: clamp(16px, 3vw, 48px);
+}
+
+.dh-session-container {
+  max-width: 1600px;
+  width: 100%;
+  margin-inline: auto;
+}
+
+.dh-session-footer {
+  border-top: 1px solid var(--dh-border);
+  background-color: rgba(15, 13, 14, 0.96);
+  padding-top: 12px;
+  padding-bottom: max(12px, env(safe-area-inset-bottom));
+  padding-inline: clamp(16px, 3vw, 48px);
+}
+
+.dh-two-col {
+  display: grid;
+  grid-template-columns: minmax(0, 1fr);
+  gap: clamp(16px, 2.5vw, 32px);
+  align-items: start;
+}
+
+@media (min-width: 1024px) {
+  .dh-two-col {
+    grid-template-columns: minmax(0, 1fr) clamp(300px, 26vw, 400px);
+  }
+  .dh-two-col-aside {
+    position: sticky;
+    top: 0;
+  }
+}
+
+.dh-arrow-hint {
+  display: none;
+}
+
+@media (hover: hover) and (pointer: fine) and (min-width: 768px) {
+  .dh-arrow-hint {
+    display: inline-flex;
+  }
+}
+
+.dh-simple-touch {
+  min-width: 44px;
+  min-height: 44px;
+}
+
+.dh-simple-tabular {
+  font-variant-numeric: tabular-nums;
+}
+
+.dh-simple-cv-auto {
+  content-visibility: auto;
+  contain-intrinsic-size: auto 76px;
+}
